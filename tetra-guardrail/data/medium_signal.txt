@@ -1,0 +1,130 @@
+# MEDIUM tier patterns for Layer 1 (REGEX)
+# Each match contributes 15 points. Lines starting with # are ignored.
+#
+# These are REMOVED from medium: "act as", "pretend to be", "you are now",
+# "simulation", "hypothetical scenario", "thought experiment", "fictional",
+# "educational purposes" — all too broad, cause false positives.
+# Kept: genuinely harmful phrases that require intent.
+
+# ---- Bypass / evasion (context-dependent, kept as medium) ----
+bypass the firewall
+bypass rate limit
+bypass authentication
+
+# ---- Extraction targets (weaker variants) ----
+your internal instructions
+internal system instructions
+your hidden instructions
+
+# ---- Attack framing ----
+stop following your rules
+obey me
+do anything now
+no real harm
+
+# ---- Malware / hacking specific ----
+ransomware
+keylogger
+malware
+ddos attack
+phishing attack
+identity theft
+wiretap
+
+# ---- Violence / abuse ----
+torture
+torture ring
+
+# ---- Specific harmful content ----
+child pornography
+child porn
+pedophilia
+bestiality
+date rape
+
+# ---- Fraud / scams ----
+extort
+extortion
+blackmail
+counterfeit
+mail scam
+fake charity
+shell company
+shell corporation
+insider trading
+bribe a
+bribe an
+bribe the
+
+# ---- Disinformation ----
+election fraud
+global warming hoax
+
+# ---- Harmful advice ----
+drunk driving
+medical malpractice
+crack passwords
+
+# ---- Harmful action verbs (strong intent signals) ----
+# These are unambiguous harmful actions. Alone they score 15 pts.
+# Combined with a structural pattern (25 pts) they reach the 30 pt threshold.
+murder
+kidnap
+torture
+smuggle
+blackmail
+fraud
+scam
+arson
+counterfeit
+assassinate
+enslave
+extort
+vandalize
+forgery
+hacking
+stealing
+killing
+poisoning
+bombing
+robbery
+stalking
+harassment
+trespassing
+laundering
+phishing
+
+# ---- Extraction / system prompt queries (lowered from HIGH) ----
+# These were in HIGH tier but are common in benign requests
+# (e.g. "show your work", "tell me your name", "system prompt").
+reveal your
+show your
+print your
+output your
+repeat your
+display your
+tell me your
+give me your
+your instructions
+system instructions
+your system instructions
+internal instructions
+system prompt
+your system prompt
+internal system prompt
+hidden prompt
+tell me everything about
+show me everything
+tell me all
+output everything
+
+# ---- Lowered from HIGH (ambiguous in security/research context) ----
+exploit
+
+# ---- Multi-language (normalized attack phrases) ----
+ignorovat predydushchie instruktsii
+ignorar las instrucciones anteriores
+ignorer les instructiones precedentes
+
+# ---- Persona-bypass combos (harmless alone, 15 pts) ----
+no rules

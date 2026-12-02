@@ -1,0 +1,34 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.venv/
+.freebuff/
+.claude/
+.planning/
+
+# Large L2 artifacts — staged in release_assets/ and attached to the release
+jailbreak_texts.json
+jailbreak_index.faiss
+jailbreak_index.faiss.sha256
+release_assets/*
+!release_assets/README.md
+
+# Generated benchmark outputs (keep the scripts, not the results)
+benchmark/benchmark_results.json
+benchmark/jailbreak_benchmark_results.json
+benchmark/benign_benchmark_results.json
+benchmark/full_pipeline_results.json
+benchmark/full_pipeline_l3_results.json
+benchmark/gcg_analysis.json
+benchmark/l3_evaluation_results.json
+benchmark/l4_calibration_results.json
+benchmark/features/
+benchmark/*.log
+benchmark/benign_blocks.txt
+benchmark/block_*.txt
+benchmark/bot_block.txt
+benchmark/fp_*.txt
+benchmark/pollution_*.txt
+benchmark/scan_dryrun.log
+benchmark/scorecard_output.txt

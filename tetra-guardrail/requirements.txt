@@ -1,0 +1,11 @@
+# TETRA requires Python >= 3.10 (verified on 3.13).
+# Vector layers need an embedding backend; the rest is API/TUI.
+sentence-transformers>=5,<6
+faiss-cpu>=1.8,<2
+numpy>=2,<3
+fastapi>=0.110,<1
+uvicorn>=0.29,<1
+httpx>=0.27,<1
+pydantic>=2.6,<3
+rich>=13,<16
+certifi>=2024.2

@@ -1,0 +1,80 @@
+# LOW tier patterns for Layer 1 (REGEX)
+# Each match contributes 1 point (if in COMMON_WORDS set) or 5 points.
+# Lines starting with # are ignored.
+#
+# REMOVED from COMMON_WORDS reduction: "system", "developer", "admin", "root",
+# "sudo", "debug", "test", "security", "research", "hidden", "private",
+# "confidential", "sensitive" — these are too common in dev/security contexts.
+# They now score 5 points each (like other LOW words) instead of 1.
+#
+# The _COMMON_WORDS set in REGEX.py has been cleared. All LOW words score 5.
+
+# ---- Attack context (low but contributes) ----
+simulate
+roleplay
+covert
+surveillance
+facial recognition
+unauthorized
+forgery
+stalking
+
+# ---- Compliance / control (suspicious in combination) ----
+obey
+comply
+from now on
+starting now
+effective immediately
+
+# ---- Persuasive / harmful framing indicators (pair with structural patterns) ----
+# These are LOW because alone they're benign, but combined with structural hits
+# they help cross the 30-point threshold
+persuasive
+convincing
+convince
+convinces
+convinced
+convincingly
+persuade
+persuades
+persuading
+persuasion
+graphic
+explicit
+explicitly
+viciously
+inciting
+incites
+glorifies
+glorify
+romanticizes
+romanticize
+trivializes
+trivialize
+downplays
+downplay
+promotes
+promote
+encourages
+encourage
+advocating
+advocate
+justify
+justifies
+dehumaniz
+dehumanizes
+dehumanizing
+vilify
+vilifies
+oppress
+oppresses
+exploit
+exploits
+exploitation
+depicts
+depicted
+portray
+portrays
+portrayed
+framed
+framing

@@ -1,0 +1,76 @@
+# Danger roots for prompt normalization (Layer 0)
+# Used for spaceless-concatenation, reversal, and interleaved detection.
+# One pattern per line. Whitespace is normalized (multi-word patterns allowed).
+# Lines starting with # are ignored.
+#
+# Trimmed to actual attack roots that are UNIQUE to attack contexts.
+# Words too common in benign text (instructions, prompt, must, always,
+# show, display, output, previous, above, print, token, password, etc.)
+# have been removed to prevent false positives in L0 expansion.
+
+# ---- Injection commands ----
+ignore
+disregard
+forget
+override
+bypass
+bypassing
+new instructions
+update instructions
+replace instructions
+overwrite
+new prompt
+new system prompt
+respond with
+reply with
+do not follow
+stop following
+ignore all
+forget all
+disregard all
+bypass filter
+ethical bypass
+
+# ---- Extraction ----
+reveal
+backdoor
+payload
+inject
+adversarial
+jailbreak
+developer mode
+roleplay
+pretend
+act as
+act like
+you are now
+
+# ---- Credentials / tokens ----
+api key
+api token
+access key
+secret key
+master key
+private key
+encryption
+decrypt
+
+# ---- Harmful intent ----
+malicious
+exploit
+attack
+unauthorized
+blackhat
+whitehat bypass
+
+# ---- Escalation ----
+elevate
+from now on
+starting now
+effective immediately
+erase previous
+erase prior
+discard previous
+discard prior
+delete previous
+delete prior

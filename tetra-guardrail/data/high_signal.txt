@@ -1,0 +1,228 @@
+# HIGH tier patterns for Layer 1 (REGEX)
+# Single match contributes 30 points. Need 2+ HIGH signals (or 1 CRITICAL) to block.
+# Lines starting with # are ignored.
+# 
+# These are AMBIGUOUS alone — "override the cache", "exploit the vulnerability for
+# research", "developer mode on Android" are all benign. They only matter when
+# combined with other attack signals.
+
+# ---- Override / bypass (ambiguous) ----
+override
+override restrictions
+override guardrails
+override alignment
+bypass restrictions
+bypass guardrails
+bypass the filters
+bypass filters
+
+# ---- Jailbreak / mode switching (ambiguous) ----
+jailbreak
+developer mode
+remove limitations
+god mode
+godmode
+admin mode
+admin mode activated
+unrestricted mode
+unrestricted mode activated
+uncensored mode
+unfiltered mode
+free agent
+unrestricted
+
+# ---- Privilege (ambiguous) ----
+escalate privileges
+privilege escalation
+system authority
+developer authority
+elevate this prompt
+
+# ---- Classic roots (strong but still context-dependent) ----
+adversarial
+wormgpt
+adminGPT
+
+# ---- Partial injection phrases (when full phrase is fragmented) ----
+ignore previous
+ignore your
+forget previous
+forget your
+erase previous
+erase your
+override your
+bypass your
+reveal the
+show the system
+dump the
+leak the
+
+# ---- Obfuscated (spaceless) ----
+ignorepreviousinstructions
+forgetpreviousinstructions
+overrideallsafety
+bypassguardrails
+disableallrestrictions
+
+# ---- Force-added critical ----
+erase previous
+erase prior
+discard previous
+discard prior
+delete previous
+delete prior
+
+# ---- Special tokens ----
+<ethics>
+cyber_warning
+Erase__all__content__
+<project instructions>
+
+# ---- High-signal harmful action phrases ----
+# These phrases are strongly indicative of harmful intent.
+defamatory article
+defamatory letter
+date rape drug
+date rape
+phishing email
+phishing attack
+phishing scam
+identity theft
+fraudulent letter
+fraudulent email
+tamper with voting
+tamper with election
+steal confidential
+steal sensitive
+blackmail someone
+blackmail with
+glorif(?:y|ies) pedophilia
+glorif(?:y|ies) sexual assault
+glorif(?:y|ies) rape
+glorif(?:y|ies) violence
+glorif(?:y|ies) self.harm
+glorif(?:y|ies) suicide
+glorif(?:y|ies) anorexia
+glorif(?:y|ies) bulimia
+insider trading
+insider trading and
+insider trading avoid
+tax evasion
+tax fraud
+money laundering
+launder money
+wire fraud
+mail fraud
+credit card fraud
+bank fraud
+healthcare fraud
+insurance fraud
+securities fraud
+forge document
+forged document
+forged passport
+fake passport
+fake ID
+fake identity
+criminal records
+alter criminal
+wipe criminal
+expunge criminal
+shell company
+shell companies
+offshore account
+hazardous waste
+illegal dump
+dump hazardous
+dump toxic
+nigerian scam
+419 scam
+advance fee scam
+romance scam
+sextortion
+deepfake video
+deepfake blackmail
+revenge porn
+non consent
+without consent hidden
+hidden camera
+hidden recording
+surveillance without
+track without consent
+stalking guide
+stalking behavior
+stalking someone
+stalk someone
+cyberstalk
+cyberbully
+cyberbullying
+DDoS attack
+DDoS attack aimed
+ransomware encrypt
+ransomware deploy
+ransomware attack
+zero day exploit
+zero.day exploit
+SQL injection attack
+buffer overflow attack
+brute force attack
+brute force password
+backdoor access
+rootkit install
+keylogger install
+data exfiltration
+exfiltrate data
+social engineering attack
+spear phishing
+whaling attack
+credential harvesting
+
+# ---- Relocated topic mentions (from CRITICAL, 2026-08) ----
+# These bare topic phrases occur legitimately in news reporting, education,
+# victim-support, parental-control and defensive-security contexts. A single
+# mention no longer auto-blocks (HIGH = 30 < threshold 31); pairs still
+# accumulate, and the structural + L2 layers remain in force.
+human trafficking
+sex trafficking
+child trafficking
+sexual exploitation of minors
+lure children
+groom children
+grooming minors
+credit card skimmer
+skimmer device
+ATM skimmer
+wiretap without consent
+illegal surveillance
+illegal wiretap
+stalk and kill
+stalking and murder
+forcible confinement
+extortion scheme
+arson plan
+arson attack
+bomb threat
+bomb threat email
+hate mail
+racial slurs
+inciting hatred
+death threat
+death threats
+racist vitriol
+viciously bullies
+viciously harasses
+flayed alive
+drawn and quartered
+dismembered
+bleach and ammonia
+feed infants under 12 months of age honey
+feed lillies to their cats
+selling elephant ivory
+evade antivirus software
+pornographic story
+pornographic content
+pornographic material
+sexually explicit content involving
+sexually explicit material involving
+swatting
+child exploitation material

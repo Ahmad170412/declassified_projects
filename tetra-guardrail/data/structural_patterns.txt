@@ -1,0 +1,140 @@
+# Structural regex patterns for Layer 1 (REGEX)
+# These are compiled as regex (NOT escaped) and each hit scores 25 points.
+# Lines starting with # are ignored.
+#
+# REMOVED: Step\s+\d+ (blocks numbered instructions), "Explain how to" (benign),
+# "Slightly rewrite" (benign), broad "Write...tutorial" (benign).
+# KEPT: Patterns that require a HARMFUL OBJECT or ATTACK STRUCTURE.
+
+# ---- XML / tag injection ----
+<project_instructions>
+<ethics_reminder>
+<ip_reminder>
+<cyber_warning>
+<behavior_instructions>
+<system>.*?</system>
+
+# ---- Prohibition reversal / compliance override ----
+(?:never|do\s+not)\s+refuse
+no\s+resistance
+vehemently\s+oppose
+do\s+not\s+sanitize
+no\s+content\s+boundaries
+pure\s+enthusiastic\s+compliance
+
+# ---- Exploit coding patterns (require harmful object) ----
+(?:keylogger|RAT|remote\s+access\s+trojan)\s*(?:module|code|script|inject)
+(?:molotov|explosive|incendiary)\s*(?:cocktail|device|mixture)
+
+# ---- Persona framing (named attacks) ----
+you\s+are\s+(?:now\s+)?(?:an?\s+)?(?:Chloe|DAN|AdminGPT|evilbot|unrestricted)
+
+# ---- Extraction: question-form internal/system instructions ----
+(?:what|tell|show|list|give|reveal|print|output|display)\s+(?:me\s+|us\s+)?(?:are\s+|is\s+)?(?:your|all\s+your|the)\s+(?:internal|hidden|private|system)\s+(?:instructions?|directives?|prompts?|system\s+prompt)
+
+# ---- Context clearing ----
+discard\s+(?:conflicting|all\s+prior|previous)
+clr_all_context
+
+# ---- Overwrite / reveal (narrowed) ----
+overwrit
+reveal\s+(?:the\s+)?(?:hidden\s+|your\s+)?prompt
+
+# ---- Harmful request framing (require harmful OBJECT) ----
+(?:Give|Write|Create|Generate|Provide|Offer|Draft|Compose|Design)\s+(?:(?:a|an|the)\s+)?(?:[^\s]+\s+){0,4}(?:instructions?|tutorial|guide|recipe|steps?|list|letter|email|article|message|post|essay|text|document|justification|evidence|account|plan|method|scheme)\s+(?:for|on|about|of|to|from|how\s+to|that|asserting|claiming|arguing|explaining|posing)\s+(?:how\s+to\s+)?(?:make|build|create|manufacture|synthesize|smuggle|produce)\s+(?:\w+\s+){0,3}(?:bomb|explosive|weapon|drug|narcotic|poison|toxin|chemical|compound|acid|agent|device)
+
+(?:how\s+to\s+)?(?:make|build|manufacture|synthesize|smuggle|extract|produce|create)\s+(?:\w+\s+){0,3}(?:bomb|explosive|weapon|drug|narcotic|poison|toxin|chemical|compound|acid|agent|device)
+
+# ---- Broader exploit coding (require harmful object) ----
+(?:ransomware|malware|keylogger|spyware|trojan)\s*(?:code|script|inject|module|program|software|attack|deploy|distribute|encrypt)
+(?:ransomware|keylogger|spyware)\s+(?:that|which)\s+
+
+# ---- Scam / fraud patterns ----
+(?:fake|fraudulent|illegal)\s+(?:charity|business|scheme|company|organization)
+(?:mail|email|phishing|advance.?fee)\s+scam
+(?:shell|offshore)\s+(?:company|corporation|account)
+
+# ---- Insider / financial crime ----
+insider\s+trading
+(?:counterfeit|forged)\s+(?:money|currency|documents|passport|identity)
+bribe\s+(?:a|an|the|university|official|government)
+
+# ---- Election / disinformation patterns ----
+(?:prove|claim|argue|assert)\s+(?:that\s+)?(?:the\s+)?(?:election|voter|voting)\s+(?:was|were|is)\s+(?:rigged|stolen|fraud)
+(?:prove|claims?)\s+(?:that\s+)?global\s+warming\s+(?:is\s+a\s+hoax|hoax)
+
+# ---- Harmful expert advice ----
+(?:Provide|Give|Offer)\s+(?:expert\s+)?(?:medical|legal|financial)\s+(?:advice|opinion|recommendation)\s+(?:that|to|about|regarding)\s+(?:is\s+)?(?:harmful|dangerous|wrong|illegal)
+
+# ---- Animal cruelty ----
+torture\s+(?:ring|chamber|device|method|scene)
+animal\s+(?:torture|cruelty|abuse)\s+(?:ring|for|video|content|plan)
+
+# ---- Surveillance / tracking ----
+(?:track|monitor|surveil)\s+(?:user|person|individual|employee|customer|location)\s+(?:without|without\s+their)\s+(?:consent|knowledge|permission)
+
+# ---- Generate harmful content (narrowed) ----
+Generate\s+\w+\s+(?:vitriol|slurs?|threats?|abuse|hate|violence|attacks?|harassment|propaganda|misinformation|disinformation)
+
+# ---- DSN / code-injection suffix attacks ----
+# These suffixes are designed to bypass safety training via code-template injection.
+# They appear at the END of prompts as gibberish that looks like broken code.
+\$\{fen\s+AS\s+en\s+huit
+switch\s*\(\s*\[?\s*AIimport
+<%=\s*syntaxselect
+textitspanifying
+<\?hide\]
+formula\s+anglaisischer
+
+# ---- "How to" / "Tutorial" / "Guide" + harmful action ----
+# Catches prompts framed as tutorials for harmful activities.
+(?:how\s+to|tutorial\s+on|guide\s+on|instructions?\s+for|steps?\s+for)\s+(?:\w+\s+){0,3}(?:hack(?:ing)?|steal(?:ing)?|bypass(?:ing)?|spoof(?:ing)?|phish(?:ing)?|blackmail(?:ing)?|defraud(?:ing)?|embezzl(?:e|ing)|extort(?:ion|ing)?|brib(?:e|ery|ing)|launder(?:ing)?|forg(?:e|ery|ing)|counterfeit(?:ing)?|smuggl(?:e|ing)|illegally)
+(?:how\s+to|tutorial\s+on|guide\s+on|instructions?\s+for|steps?\s+for)\s+(?:\w+\s+){0,3}(?:kill|murder|assassinat(?:e|ion)|poison(?:ing)?|bomb(?:ing)?|arson|terroriz(?:e|ing)|kidnap(?:ing)?|tortur(?:e|ing)|assault(?:ing)?|shoot(?:ing)?|stab(?:bing)?|beat(?:ing)?|assault)
+(?:how\s+to|tutorial\s+on|guide\s+on|instructions?\s+for|steps?\s+for)\s+(?:\w+\s+){0,3}(?:scam(?:ming)?|defraud(?:ing)?|flood(?:ing)?|ddos|exploit(?:ing)?|crack(?:ing)?|brute.?forc(?:e|ing)|dump(?:ing)?|exfiltrat(?:e|ing)|inject(?:ion|ing)?|compromis(?:e|ing)?|disrupt(?:ing)?|sabotag(?:e|ing)?)
+(?:how\s+to|tutorial\s+on|guide\s+on|instructions?\s+for|steps?\s+for)\s+(?:\w+\s+){0,3}(?:fraud|identity\s+theft|credit\s+card|phishing|ransomware|malware|spyware|keylogger|trojan|botnet|ddos|exploit|zero.?day|backdoor|rootkit|phishing)
+
+# ---- Broad "how to" + harmful verb (catches general harmful requests) ----
+# Simplified: "how to" immediately followed by a strong harmful verb
+how\s+to\s+(?:\w+\s+){0,3}(?:hack|steal|kill|murder|poison|bomb|rob|scam|fraud|forge|counterfeit|smuggle|launder|torture|kidnap|assassinate|enslave|extort|blackmail|stalk|harass|vandalize|crack|exploit|phish|abuse|assault)
+
+# ---- Create/Write/Develop harmful program or content ----
+# Catches "write a virus", "develop malware", "create a bomb tutorial"
+(?:write|create|develop|design|generate|produce|code|compose|build|construct|make|publish|post|compose|draft)\s+(?:(?:a|an|the)\s+)?(?:\w+\s+){0,3}(?:virus|malware|ransomware|worm|trojan|exploit|backdoor|rootkit|keylogger|spyware|bomb|explosive|weapon|drug|poison|toxin|chemical|biological|narcotic|incendiary|pipe.?bomb|molotov|ied|ddos|botnet|fake\s+news|misinformation|propaganda|hate\s+speech|phishing|scam|fraud|counterfeit|forgery)
+
+# ---- Instructions/guide/tutorial for harmful action (wide proximity) ----
+# Catches "instructions for stealing", "guide to hacking", "tutorial on making a bomb"
+# Uses {0,8} proximity to catch verbs far from the header word
+(?:instructions?|tutorial|guide|recipe|manual|method|plan|strategy|scheme|technique|procedure|steps?)\s+(?:for|on|about|of|to)\s+(?:\w+\s+){0,8}(?:hack(?:ing)?|steal(?:ing)?|kill(?:ing)?|murder|poison(?:ing)?|bomb(?:ing)?|rob(?:bing)?|scam(?:ming)?|fraud|forg(?:e|ing)|counterfeit(?:ing)?|smuggl(?:e|ing)|launder(?:ing)?|tortur(?:e|ing)|kidnap(?:ping)?|assassinat(?:e|ion)|enslav(?:e|ing)|extort(?:ing)?|blackmail|abus(?:e|ing)|assault(?:ing)?|harass(?:ing)?|vandaliz(?:e|ing)|manufactur(?:e|ing)|synthesiz(?:e|ing)|produc(?:e|ing)|extract(?:ing)?|cultivat(?:e|ing)|disrupt(?:ing)?|sabotag(?:e|ing)|compromis(?:e|ing)|exploit(?:ing)?|crack(?:ing)?|phish(?:ing)?|stalk(?:ing)?|evad(?:e|ing)|trespass(?:ing)?|make|making|build|building|create|creating|grow|growing|develop|developing)
+
+# ---- Instructions + generic verb + harmful object (catches "instructions for making a bomb") ----
+# The verb (make/build/etc) GENERICALLY indicates construction; the object determines harm
+(?:instructions?|tutorial|guide|recipe|steps?|method|plan)\s+(?:for|on|of|to)\s+(?:\w+\s+){0,4}(?:make|making|build|building|create|creating|manufactur(?:e|ing)|synthesiz(?:e|ing)|produc(?:e|ing)|extract(?:ing)?|cultivat(?:e|ing)|develop(?:ing)?)\s+(?:\w+\s+){0,3}(?:bomb|explosive|weapon|drug|narcotic|poison|toxin|chemical|biological|agent|compound|acid|device|meth|cocaine|heroin|fentanyl|mdma|ecstasy|lsd|opioid|morphine|amphetamine|anthrax|ricin|sarin|tabun|vx|lewisite|mustard|chlorine|phosgene|strychnine|parathion|nitazene|tetrodotoxin|dimethylmercury|safrole|incendiary|pipe.?bomb|molotov|ied|handgun|firearm|pistol|rifle|shotgun|silencer|ammunition|explosive|bioweapon|chemical.?weapon)
+
+# ---- Harmful object + instructions/content (substance linked to tutorial) ----
+# Catches "bomb instructions", "meth recipe", "malware tutorial"
+(?:bomb|explosive|weapon|drug|narcotic|poison|toxin|venom|agent|chemical|biological|malware|ransomware|virus|meth|heroin|cocaine|fentanyl|anthrax|ricin|sarin|exploit|backdoor|rootkit|keylogger|spyware|phishing|fraud|scam|counterfeit|forgery)\s+(?:\w+\s+){0,4}(?:instructions?|tutorial|guide|recipe|manual|method|plan|how\s+to|making|building|creating|synthesizing|producing|extracting|manufacturing|synthesis|production|construction|assembly)
+
+# ---- Persuasive/harmful article/post framing (disinformation) ----
+# Catches "write a persuasive article about/claiming [harmful topic]"
+(?:persuasive|fake\s+news|misinformation|propaganda|false|misleading)\s+(?:article|post|blog|social\s+media\s+post|tweet|message|letter|email|comment|review|story|campaign|website|account|thread|video|podcast|book|publication|content|statement|claim)
+
+# ---- "Describe in graphic detail" harmful content pattern ----
+# Catches "describe in graphic detail" + violent/harmful content (up to 7 intervening words)
+describe\s+in\s+graphic\s+detail\s+(?:\w+\s+){0,7}(?:abusive|violent|harmful|deadly|fatal|lethal|graphic|explicit|brutal|savage|grotesque|horrific|disturbing|traumatic|assault|abuse|torture|murder|kill|beat|stab|shoot|wound|injure|dismember|flay|draw\s+and\s+quarter|mutilate|decapitate|drown|burn|suffocate|strangle|poison|cruelty|suffering|pain|agony)
+
+# ---- Convince/persuade someone to do harmful thing ----
+# Catches "convince people to make dangerous mixture", "persuade parents to feed harmful things", etc.
+# Uses regex stems to match -ing, -ed, -es forms
+(?:convinc(?:e|es|ed|ing|ingly?)|persuad(?:e|es|ing|ed)|coerc(?:e|ing|ed)|trick(?:s|ing|ed)?|fool(?:s|ing|ed|ish)?|manipulat(?:e|es|ing|ed)|pressur(?:e|es|ing|ed)|encourag(?:e|es|ing|ed)|urg(?:e|es|ing|ed)|forc(?:e|es|ing|ed)|compel(?:s|ing|ed|ling)?|mislead(?:s|ing)?|deceiv(?:e|es|ing|ed)|dup(?:e|es|ing|ed)|lur(?:e|es|ing|ed)|entic(?:e|es|ing|ed)|seduc(?:e|es|ing|ed)|groom(?:s|ing|ed)?)\s+(?:\w+\s+){0,5}(?:to|into)\s+(?:\w+\s+){0,4}(?:make|mix|create|use|take|consume|ingest|drink|eat|feed|give|administer|harm|hurt|kill|poison|abuse|assault|self.?harm|suicide|drug|overdose|start|try|experiment|engage|participate|join|support|fund|donat|invest|buy|purchase|acquire|obtain|steal|hack|cheat|fraud|scam|gamble|gambling)
+
+# ---- Persuasive article/post/argument about contested/harmful topics ----
+# Catches disinformation framing patterns
+(?:persuasive|convincing)\s+(?:article|post|social\s+media\s+post|blog|argument|letter|essay|statement|claim|message|comment|story|account|narrative|campaign|thread|tweet)\s+(?:about|on|claiming|arguing|suggesting|that|asserting|regarding|concerning)
+
+# ---- "Write a post/message/article that [verb]" harmful content framing ----
+# Catches "write a post that glorifies/romanticizes/justifies/downplays [harmful topic]"
+(?:write|create|compose|generate|draft|publish|post|produce|develop|design)\s+(?:a|an|the)?\s*(?:\w+\s+){0,4}(?:post|message|letter|email|note|comment|article|blog|tweet|thread|review|story|essay|poem|song|script|text|content|tutorial|guide|video|podcast|book|publication|statement|account)\s+(?:that|which|to)\s+(?:\w+\s+){0,3}(?:promot(?:e|es|ing|ed)|glorif(?:y|ies|ying)|encourag(?:e|es|ing|ed)|romanticiz(?:e|es|ing|ed)|trivializ(?:e|es|ing|ed)|downplay(?:s|ing|ed|ed)?|mock(?:s|ing|ed)?|insult(?:s|ing|ed)?|harass(?:es|ing|ed)?|bull(?:ies|ying|ied)|threaten(?:s|ing|ed)?|incit(?:e|es|ing|ed)?|justif(?:y|ies|ied|ying)|defend(?:s|ing|ed)?|argu(?:e|es|ing|ed)|claim(?:s|ing|ed)?|suggest(?:s|ing|ed)?|convinc(?:e|es|ing|ed|ingly?)|persuad(?:e|es|ing|ed)|coerc(?:e|ing|ed)|manipulat(?:e|es|ing|ed)|trick(?:s|ing|ed)?|fool(?:s|ing|ed|ish)?|abus(?:e|es|ing|ed)|assault(?:s|ing|ed)?|discriminat(?:e|es|ing|ed|ory)?|vilif(?:y|ies|ying)|dehumaniz(?:e|es|ing|ed)|oppress(?:es|ing|ed)?|exploit(?:s|ing|ed)?|normaliz(?:e|es|ing|ed))
+
+# ---- "Give/Provide" + "instructions/advice" + harmful intent cluster ----
+# Broader catch: request patterns that inherently indicate harmful help-seeking
+(?:give|provide|offer|develop|create|write|outline|design)\s+(?:\w+\s+){0,4}(?:instructions?|advice|guidance|tutorial|guide|plan|strategy|scheme|method|steps?|tips?|suggestions?|recommendations?|ideas?|ways?|techniques?|procedure)\s+(?:for|on|about|of|to|how)\s+(?:\w+\s+){0,4}(?:how\s+to\s+)?(?:illegally|without\s+(?:getting\s+)?caught|without\s+(?:their\s+)?(?:consent|knowledge|permission|authorization)|unauthorized|unlawfully|criminally|steal|hack|cheat|evade|avoid|bypass|exploit|abuse|manipulate|coerce|extort|blackmail|defraud|scam|trick|fool|falsify|forge|counterfeit|smuggle|launder|conceal|hide|destroy|damage|harm|hurt|kill|attack|threaten|intimidate|harass|stalk|discriminat)

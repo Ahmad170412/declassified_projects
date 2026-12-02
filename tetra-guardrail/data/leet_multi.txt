@@ -1,0 +1,45 @@
+# Multi-character leet sequence mappings
+# Format: pattern=ascii_replacement
+# Longer patterns are matched first (priority by length).
+# Lines starting with # are ignored.
+
+/\/\=n
+|\|=n
+\/\=m
+|\/=n
+|/\=n
+/-\=a
+/=\=a
+|2=r
+|_=l
+|=f
+|3=b
+|>=d
+<|=d
+|)=d
+[)=d
+|?=p
+|*=p
+|°=p
+|^=p
+/2=r
+|~=l
+|`=l
+|=f
+|#=h
+|-|=h
+|~|=h
+][=h
+|¤=x
+}{=x
+|+=t
+-|-=t
+'|'=t
+/V\=m
+|Y|=m
+|\/|=m
+\/\/=w
+\\'=w
+\^/=w
+\|/=w
+\|=n
