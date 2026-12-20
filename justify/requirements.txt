@@ -1,0 +1,2 @@
+# P0 has no runtime dependencies. pytest is the only development dependency.
+pytest>=8

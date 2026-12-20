@@ -1,0 +1,38 @@
+[
+  {
+    "id": "encrypted-dns",
+    "case": "AI endpoint reached over DNS-over-HTTPS or DNS-over-TLS",
+    "expected": "no signal",
+    "reason": "The engine decodes packet headers only. With no DNS visibility there is no hostname to inspect, and no detection layer exists anyway."
+  },
+  {
+    "id": "encrypted-client-hello",
+    "case": "AI endpoint reached over TLS with Encrypted Client Hello",
+    "expected": "no signal",
+    "reason": "Server-name indication is encrypted. The decoder does not inspect TLS handshake contents and deliberately does not attempt to."
+  },
+  {
+    "id": "vpn-or-proxy",
+    "case": "Traffic tunnelled through a VPN or proxy",
+    "expected": "no signal",
+    "reason": "The observable destination is the tunnel endpoint, not the AI service. Attribution to an individual is impossible from this capture point."
+  },
+  {
+    "id": "cellular-hotspot",
+    "case": "Device uses a personal hotspot or cellular data",
+    "expected": "no signal",
+    "reason": "Traffic never crosses the observed segment. A capture device cannot see what is not on its network."
+  },
+  {
+    "id": "shared-cdn",
+    "case": "AI service traffic sharing a NAT/CDN endpoint with unrelated services",
+    "expected": "no signal",
+    "reason": "Even if an endpoint were recognisable, the address would not uniquely identify an AI service or a person. No such inference is implemented."
+  },
+  {
+    "id": "unseen-segment",
+    "case": "Activity on a different VLAN or network segment",
+    "expected": "no signal",
+    "reason": "Promiscuous capture on one interface sees only that collision/broadcast domain. Spanning or multiple vantage points were never built."
+  }
+]

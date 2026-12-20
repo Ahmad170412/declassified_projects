@@ -11,6 +11,7 @@ documented limitations, and code kept for provenance rather than production use.
 | Project | Status | What it is |
 |---|---|---|
 | [`tetra-guardrail`](tetra-guardrail/README.md) | Archived artifact | A four-stage LLM prompt/response guardrail: deterministic de-obfuscation and scoring (L0–L1), FAISS jailbreak similarity (L2), an optional LLM stage (L3), and a dual-anchor output guard (L4). Superseded by Llama Prompt Guard 2 and comparable systems. |
+| [`justify`](justify/README.md) | Archived artifact | Passive pcap capture engine: deterministic replay, hand-rolled L2/L3/L4 decoding, frozen events, and isolated sinks. The original AI-use-attribution goal was never built; documented as a technical and ethical failure. |
 
 ## Conventions
 

@@ -1,0 +1,50 @@
+{
+  "generated_by": "python benchmark/scorecard.py",
+  "environment": {
+    "python": "3.13.7",
+    "platform": "macOS-15.1.1-arm64-arm-64bit-Mach-O"
+  },
+  "replay": {
+    "packets_in_fixture": 10,
+    "packets_processed": 10,
+    "events_emitted": 10,
+    "indices_ordered": true,
+    "malformed_frames": 2,
+    "sanity": "exactly one decode per packet; sink isolation counted separately"
+  },
+  "determinism": {
+    "byte_identical": true,
+    "sha256_jsonl": "afe4824cf25c74680d02c9d35f54028e3f263733d06fbdbf0d58477eeaddbc34"
+  },
+  "never_raises": {
+    "random_frames": 1000,
+    "exceptions": 0,
+    "flagged_malformed": 562,
+    "seed": 0
+  },
+  "latency_ms": {
+    "samples": 500,
+    "p50": 0.009,
+    "p95": 0.009,
+    "mean": 0.008,
+    "note": "warm in-process decode; excludes capture I/O, model loads and sinks"
+  },
+  "original_goal": {
+    "detection_or_attribution_implemented": false,
+    "built": [
+      "capture",
+      "decode",
+      "sinks",
+      "health",
+      "cli"
+    ],
+    "unbuilt": [
+      "live capture (P1)",
+      "BPF filtering (P1)",
+      "/filter AI-service detection",
+      "/mapping person or device attribution",
+      "roster matching, confidence scoring, manual override",
+      "Flask process and UI"
+    ]
+  }
+}
