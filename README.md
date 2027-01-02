@@ -14,6 +14,7 @@ documented limitations, and code kept for provenance rather than production use.
 | [`justify`](justify/README.md) | Archived artifact | Passive pcap capture engine: deterministic replay, hand-rolled L2/L3/L4 decoding, frozen events, and isolated sinks. The original AI-use-attribution goal was never built; documented as a technical and ethical failure. |
 | [`overthink`](overthink/README.md) | Archived artifact | Single-target, anonymous Instagram monitor and local media archive (fork of `instagram_monitor` 4.2.2) with a Flask dashboard on port 5000; alerting, sessions and proxies were stripped and the fork was retired in favour of upstream. |
 | [`wiretap`](wiretap/README.md) | Archived artifact | macOS-only intercept-modify-resend proxy built on mitmproxy, driven from a local web console (Flask + vanilla JS). Smart filter for Chrome noise, dedicated Chrome instance, atomic session saves, and detached replay. Original goal not portable; documented in `docs/why-it-failed.md`. |
+| [`sovietsound`](sovietsound/README.md) | Archived artifact | Acoustic geolocation from the Doppler tones of propeller aircraft. Decodes a recording, whitens the 40-450 Hz spectrogram, fits Doppler sweeps, and matches them against historical ADS-B tracks. Abandoned: no real use case, too costly to develop and maintain, no ROI. |
 
 ## Conventions
 

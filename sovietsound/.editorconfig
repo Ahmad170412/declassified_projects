@@ -1,0 +1,36 @@
+# EditorConfig helps keep one coding style across editors: https://editorconfig.org
+# The rules below describe the style the repository already uses.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Python module, tests and helper scripts
+[*.py]
+indent_size = 4
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# Workflows, issue forms, MkDocs and YAML configuration
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.{toml,json}]
+indent_size = 2
+
+# Makefile uses tabs
+[Makefile]
+indent_style = tab
+
+# Verbatim upstream text that must never be reformatted
+[LICENSE]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
